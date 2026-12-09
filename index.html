@@ -45,7 +45,6 @@
   #chaosBtn{width:62px;height:62px;padding:0;margin:0;border-radius:50%;background:#2b1a0e;color:#f5e6c8;border:3px solid #c9a227;font-size:14px;font-weight:bold;letter-spacing:0;text-transform:none;box-shadow:0 4px 15px rgba(0,0,0,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0%, 90% 25%, 90% 75%, 50% 100%, 10% 75%, 10% 25%)}
   #chaosBtn.on{background:#0a7a2a;border-color:#7dff9a;box-shadow:0 0 18px #2dff6a}
   #chaosLabel{font-family:Georgia,serif;font-size:12px;font-weight:bold;color:#f5e6c8;background:#2b1a0e;border:1px solid #c9a227;border-radius:20px;padding:3px 10px;margin-top:4px;display:inline-block}
-  /* VISTA JUGADOR */
   #vista-jugador{display:none;max-width:850px;margin:50px auto 20px;background:#f5e6c8;padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6), inset 0 0 0 3px #c9a227, inset 0 0 0 6px #f5e6c8, inset 0 0 0 8px #8b5a1a;text-align:center}
   #vista-jugador h2{color:#4a1a00;margin:0 0 6px}
   #prob-jugador{font-size:52px;color:#6b1a00;margin:10px 0;line-height:1}
@@ -64,7 +63,7 @@
   <div class="subtitle"><b>Tira y Muere</b> es un simulador de combate para D&D 5e que utiliza el método Monte Carlo para evaluar un encuentro antes de jugarlo. Configura combatientes, enemigos y condiciones, y el sistema simula el mismo combate 10,000 veces para estimar la probabilidad de victoria, derrota, duración y resultados por objetivo.</div>
   <div class="seccion">
     <h3>📄 Importar PDF</h3>
-    <p style="font-size:13px;color:#5a3a1a;margin:4px 0">Sube tu hoja. Elige a dónde va: nuevo slot o uno que ya existe. Si eliges Nuevo Slot no te toca a Vavaf.</p>
+    <p style="font-size:13px;color:#5a3a1a;margin:4px 0">Sube tu hoja. Elige a dónde va: nuevo slot o uno que ya existe. Si eliges Nuevo Slot no te toca a los demás.</p>
     <label>¿A dónde va este PDF de personaje?</label>
     <select id="pdfDestino"><option value="nuevo">+ Nuevo Slot - Crear personaje nuevo</option></select>
     <input type="file" id="pdfInput" accept=".pdf" style="display:none">
@@ -79,10 +78,10 @@
     <div id="pdfEnemigoStatus" style="font-size:13px;color:#6b1a00;margin-top:8px"></div>
   </div>
   <div class="seccion">
-    <h3>🍺 Presets de la Taberna - Un click y ya está</h3>
+    <h3>🍺 Presets de la Taberna - Un click y ya está - NIVEL 1</h3>
     <div class="fila">
-      <button type="button" class="preset-btn" onclick="preset('bandidos')">🏘️ La Vecindad<br><small>8 Bandidos - Derrotar</small></button>
-      <button type="button" class="preset-btn" onclick="preset('jabalies')">🐗 La Cacería<br><small>3 Jabalís - Capturar</small></button>
+      <button type="button" class="preset-btn" onclick="preset('bandidos')">🏘️ La Vecindad<br><small>3 Bandidos - Derrotar - Nivel 1</small></button>
+      <button type="button" class="preset-btn" onclick="preset('jabalies')">🐗 La Cacería<br><small>2 Jabalís - Capturar - Nivel 1</small></button>
     </div>
     <div id="enemyPoolList" style="margin-top:10px"></div>
   </div>
@@ -111,8 +110,8 @@
     <div id="modoInfo" style="font-size:13px;color:#5a3a1a;margin-top:6px">Normal: usa tus números tal cual.</div>
   </div>
   <div class="seccion">
-    <h3>🛡️ Pool de Personajes - Elige quién pelea</h3>
-    <p style="font-size:13px;color:#5a3a1a;margin:4px 0">Palomea quién pelea hoy. Pueden pelear 1, 2, 3, 4 o todos los que tengas. Los demás quedan guardados en el pool, no se borran.</p>
+    <h3>🛡️ Pool de Personajes - Elige quién pelea - NIVEL 1</h3>
+    <p style="font-size:13px;color:#5a3a1a;margin:4px 0">Palomea quién pelea hoy. Pueden pelear 1, 2 o 3. Los demás quedan guardados en el pool, no se borran.</p>
     <div id="poolList"></div>
     <div class="fila">
       <button type="button" class="preset-btn" onclick="exportar()">📤 Exportar</button>
@@ -129,20 +128,20 @@
     <select id="objetivo"><option value="derrotar">Derrotar a todos</option><option value="capturar">Capturar - intentar atrapar cuando tenga poca vida</option><option value="huir">Huir - escapar vivo, sin tener que ganar la pelea</option><option value="sobrevivir">Sobrevivir - aguantar 5 rondas hasta que llegue ayuda</option></select>
   </div>
   <div class="seccion">
-    <h3>🐗 El Enemigo</h3>
+    <h3>🐗 El Enemigo - NIVEL 1</h3>
     <label>Enemigo del Pool (preset o PDF)</label>
     <select id="enemigoPoolSelect" onchange="cargarEnemigoPool()"></select>
     <div class="fila">
-      <div><label>Nombre del enemigo</label><input type="text" id="nombreEnemigo" value="Jabalí"></div>
+      <div><label>Nombre del enemigo</label><input type="text" id="nombreEnemigo" value="Bandido"></div>
       <div><label>¿Cuántos enemigos son?</label><input type="number" id="cantEnemigos" value="3" min="1" max="10"></div>
     </div>
     <div class="fila">
-      <div><label>Vida de CADA enemigo (HP)</label><input type="number" id="enemigoHP" value="35" min="1"></div>
-      <div><label>Armadura de CADA enemigo (CA)</label><input type="number" id="enemigoCA" value="13" min="5"></div>
+      <div><label>Vida de CADA enemigo (HP)</label><input type="number" id="enemigoHP" value="11" min="1"></div>
+      <div><label>Armadura de CADA enemigo (CA)</label><input type="number" id="enemigoCA" value="12" min="5"></div>
     </div>
     <div class="fila3">
-      <div><label>Bono del enemigo</label><input type="number" id="enemigoBono" value="5"></div>
-      <div><label>Daño del enemigo (ej: 2d6+2)</label><input type="text" id="enemigoDano" value="2d6+2"></div>
+      <div><label>Bono del enemigo</label><input type="number" id="enemigoBono" value="3"></div>
+      <div><label>Daño del enemigo (ej: 1d6+1)</label><input type="text" id="enemigoDano" value="1d6+1"></div>
       <div><label>Ataques por turno del enemigo</label><input type="number" id="enemigoAtaques" value="1" min="1" max="4"></div>
     </div>
     <label>¿Qué quiere el enemigo?</label>
@@ -209,20 +208,18 @@ function parseDano(s){ s=(s||"1d6").toLowerCase().replace(/\s/g,''); let b=0; if
 function tirarDano(s,crit){ let d=parseDano(s),t=d.bonus,v=crit?d.n*2:d.n; for(let i=0;i<v;i++) t+=tirarDado(d.caras); return t; }
 function ataque(b,d,v,CA){ let t1=tirarDado(20),t2=tirarDado(20),tir=v?Math.max(t1,t2):t1; if(tir===1) return 0; if(tir===20||tir+b>=CA) return tirarDano(d,tir===20); return 0; }
 const partyPresets=[
- {name:"VAVAF",apodo:"El Monje",clase:"Monje 9, Pícaro 2, Mago 1",raza:"Mediano Piesligeros",hp:92,ca:12,bono:5,dano:"1d10",ataques:3,dot:0,fue:13,des:14,con:11,int:14,sab:10,car:13,historia:"Monje de Petra. Descubrió que los dioses están aprisionados.",activo:true},
- {name:"KORGATH",apodo:"El Rompe-Reinos",clase:"Bárbaro 8, Guerrero 4",raza:"Semiorco",hp:128,ca:15,bono:8,dano:"1d8+4",ataques:2,dot:0,fue:18,des:13,con:16,int:10,sab:12,car:8,historia:"Ex-guardia del templo falso. Quemó su uniforme.",activo:true},
- {name:"NYX",apodo:"La Hija del Fuego",clase:"Mago 9, Brujo 3",raza:"Elfa",hp:68,ca:13,bono:7,dano:"1d8+3",ataques:1,dot:3,fue:8,des:14,con:13,int:17,sab:12,car:14,historia:"Escucha la voz de Petra en sueños.",activo:true},
- {name:"ZERO",apodo:"El Fantasma",clase:"Pícaro 9, Monje 3",raza:"Mediano Piesligeros",hp:84,ca:15,bono:7,dano:"1d6+3",ataques:2,dot:2,fue:10,des:17,con:12,int:13,sab:14,car:11,historia:"Ladrón del templo. Vavaf lo dejó ir.",activo:true}
+ {name:"KORGATH",apodo:"El Rompe-Reinos",clase:"Bárbaro 1",raza:"Semiorco",hp:14,ca:14,bono:5,dano:"1d12+3",ataques:1,dot:0,fue:16,des:13,con:15,int:10,sab:12,car:8,historia:"Era guardia del templo falso. Descubrió que los sacerdotes mentían y quemó su uniforme frente a todos. Ahora huye, pero no se arrepiente.",activo:true},
+ {name:"NYX",apodo:"La Hija del Fuego",clase:"Mago 1",raza:"Elfa",hp:8,ca:12,bono:5,dano:"1d10",ataques:1,dot:0,fue:8,des:14,con:13,int:16,sab:12,car:14,historia:"Desde niña escucha en sueños la voz de Petra, una diosa que todos dicen que está muerta. Todos le dicen que está loca, pero ella sabe que esa voz la llama.",activo:true},
+ {name:"ZERO",apodo:"El Fantasma",clase:"Pícaro 1",raza:"Mediano Piesligeros",hp:10,ca:14,bono:5,dano:"1d6+3",ataques:1,dot:0,fue:10,des:16,con:12,int:13,sab:14,car:11,historia:"Era ladrón del templo. Robaba para comer, no por maldad. Lo atraparon y en vez de matarlo, lo dejaron ir. Siente que le debe una a la party.",activo:true}
 ];
 let players=JSON.parse(JSON.stringify(partyPresets)); let currentPlayer=0;
-let enemyPool=[{name:"Bandido",hp:18,ca:12,bono:4,dano:"1d6+2",ataques:1,cant:8,objetivo:"derrotar",etiqueta:"🏘️ La Vecindad"},{name:"Jabalí",hp:35,ca:13,bono:5,dano:"2d6+2",ataques:1,cant:3,objetivo:"capturar",etiqueta:"🐗 La Cacería"}];
-let currentEnemyPool=1;
-// --- SOLO AÑADIDO: guardado + export/import/reset, no toca nada más ---
-function guardarTodo(){ if(new URLSearchParams(window.location.search).get("modo")==="jugador") return; try{ localStorage.setItem('tiraYMuere_v1', JSON.stringify({players:players, enemyPool:enemyPool, caos:caosActivo})); }catch(e){} }
-function cargarTodo(){ try{ let g=localStorage.getItem('tiraYMuere_v1'); if(!g) return; let d=JSON.parse(g); if(d.players && d.players.length) players=d.players; if(d.enemyPool) enemyPool=d.enemyPool; if(d.caos!==undefined) caosActivo=d.caos; }catch(e){} }
+let enemyPool=[{name:"Bandido",hp:11,ca:12,bono:3,dano:"1d6+1",ataques:1,cant:3,objetivo:"derrotar",etiqueta:"🏘️ La Vecindad - NIVEL 1"},{name:"Jabalí",hp:11,ca:11,bono:3,dano:"1d6+1",ataques:1,cant:2,objetivo:"capturar",etiqueta:"🐗 La Cacería - NIVEL 1"}];
+let currentEnemyPool=0;
+function guardarTodo(){ if(new URLSearchParams(window.location.search).get("modo")==="jugador") return; try{ localStorage.setItem('tiraYMuere_v2_nivel1', JSON.stringify({players:players, enemyPool:enemyPool, caos:caosActivo})); }catch(e){} }
+function cargarTodo(){ try{ let g=localStorage.getItem('tiraYMuere_v2_nivel1'); if(!g) return; let d=JSON.parse(g); if(d.players && d.players.length) players=d.players; if(d.enemyPool) enemyPool=d.enemyPool; if(d.caos!==undefined) caosActivo=d.caos; }catch(e){} }
 function exportar(){ let datos=JSON.stringify({players:players,enemyPool:enemyPool,caos:caosActivo}); navigator.clipboard.writeText(datos).then(()=>alert('Copiado. Pégalo donde quieras para compartir tu party.')); }
 function importar(){ let t=prompt('Pega aquí el código que te compartieron:'); if(!t) return; try{ let d=JSON.parse(t); if(d.players) players=d.players; if(d.enemyPool) enemyPool=d.enemyPool; if(d.caos!==undefined) caosActivo=d.caos; renderPool(); showPlayer(0); cargarEnemigoPool(); guardarTodo(); alert('Party importado.'); }catch(e){ alert('Ese código no sirve.'); } }
-function resetear(){ if(!confirm('¿Borrar todo y volver a VAVAF y compañía?')) return; localStorage.removeItem('tiraYMuere_v1'); location.reload(); }
+function resetear(){ if(!confirm('¿Borrar todo y volver a Korgath, Nyx y Zero nivel 1?')) return; localStorage.removeItem('tiraYMuere_v2_nivel1'); localStorage.removeItem('tiraYMuere_v1'); location.reload(); }
 cargarTodo();
 function renderPool(){
  let h=""; players.forEach((p,i)=>{ h+='<div class="pool-item"><input type="checkbox" '+(p.activo?"checked":"")+' onchange="players['+i+'].activo=this.checked;renderPool();showPlayer('+currentPlayer+')"><b>'+p.name+' - HP '+p.hp+' | CA '+p.ca+' | '+p.clase+'</b><button type="button" onclick="showPlayer('+i+')">Editar</button><button type="button" onclick="eliminarPersonaje('+i+')">✕</button></div>'; });
@@ -242,12 +239,12 @@ function showPlayer(i){ currentPlayer=i; if(!players[i]) return; let p=players[i
 function cargarEnemigoPool(){ let idx=+document.getElementById('enemigoPoolSelect').value; currentEnemyPool=idx; let e=enemyPool[idx]; if(!e) return; document.getElementById('nombreEnemigo').value=e.name; document.getElementById('cantEnemigos').value=e.cant; document.getElementById('enemigoHP').value=e.hp; document.getElementById('enemigoCA').value=e.ca; document.getElementById('enemigoBono').value=e.bono; document.getElementById('enemigoDano').value=e.dano; document.getElementById('enemigoAtaques').value=e.ataques; document.getElementById('objetivo').value=e.objetivo; }
 renderPool(); showPlayer(0); cargarEnemigoPool();
 async function leerPDF(f){ let buf=await f.arrayBuffer(); let pdf=await pdfjsLib.getDocument({data:buf}).promise; let t=""; for(let i=1;i<=pdf.numPages;i++){ let pg=await pdf.getPage(i); let tc=await pg.getTextContent(); t+=tc.items.map(x=>x.str).join(" ")+"\n"; } let getNum=re=>{ let m=t.match(re); return m?parseInt(m[1]):null; }; return {getNum}; }
-document.getElementById('pdfInput').addEventListener('change',async e=>{ let f=e.target.files[0]; if(!f) return; document.getElementById('pdfStatus').textContent="Leyendo PDF..."; try{ let r=await leerPDF(f); let hp=r.getNum(/Puntos de Golpe M[aá]ximos\s*(\d+)/i)||r.getNum(/M[aá]ximos\s*(\d+)/i); let ca=r.getNum(/\b(\d+)\s*CA\b/i)||r.getNum(/CA\s*(\d+)/i); let fue=r.getNum(/FUERZA.*?(\d{1,2})/i); let des=r.getNum(/DESTREZA.*?(\d{1,2})/i); let con=r.getNum(/CONSTITUCI[OÓ]N.*?(\d{1,2})/i); let iv=r.getNum(/INTELIGENCIA.*?(\d{1,2})/i); let sab=r.getNum(/SABIDUR[ÍI]A.*?(\d{1,2})/i); let car=r.getNum(/CARISMA.*?(\d{1,2})/i); let dest=document.getElementById('pdfDestino').value; if(dest==="nuevo"){ let nom=prompt("Nombre del nuevo personaje:",f.name.replace(/\.pdf$/i,'').toUpperCase().slice(0,20)||"")||"NUEVO"; let nu={name:nom.toUpperCase(),apodo:"Nuevo del PDF",clase:"Guerrero 1",raza:"Humano",hp:hp||12,ca:ca||14,bono:3,dano:"1d8+2",ataques:1,dot:0,fue:fue||14,des:des||12,con:con||13,int:iv||10,sab:sab||11,car:car||10,historia:"Creado por PDF, nuevo slot. No reescribió a Vavaf.",activo:true}; players.push(nu); currentPlayer=players.length-1; document.getElementById('pdfStatus').textContent="¡Listo! Nuevo slot creado: "+nu.name+" - HP "+nu.hp+" CA "+nu.ca+". Vavaf intacto."; } else { let idx=+dest; if(hp) players[idx].hp=hp; if(ca) players[idx].ca=ca; if(fue) players[idx].fue=fue; if(des) players[idx].des=des; if(con) players[idx].con=con; if(iv) players[idx].int=iv; if(sab) players[idx].sab=sab; if(car) players[idx].car=car; currentPlayer=idx; document.getElementById('pdfStatus').textContent="¡Listo! PDF cargado sobre "+players[idx].name; } renderPool(); showPlayer(currentPlayer); }catch(err){ document.getElementById('pdfStatus').textContent="No pude leer ese PDF."; } });
+document.getElementById('pdfInput').addEventListener('change',async e=>{ let f=e.target.files[0]; if(!f) return; document.getElementById('pdfStatus').textContent="Leyendo PDF..."; try{ let r=await leerPDF(f); let hp=r.getNum(/Puntos de Golpe M[aá]ximos\s*(\d+)/i)||r.getNum(/M[aá]ximos\s*(\d+)/i); let ca=r.getNum(/\b(\d+)\s*CA\b/i)||r.getNum(/CA\s*(\d+)/i); let fue=r.getNum(/FUERZA.*?(\d{1,2})/i); let des=r.getNum(/DESTREZA.*?(\d{1,2})/i); let con=r.getNum(/CONSTITUCI[OÓ]N.*?(\d{1,2})/i); let iv=r.getNum(/INTELIGENCIA.*?(\d{1,2})/i); let sab=r.getNum(/SABIDUR[ÍI]A.*?(\d{1,2})/i); let car=r.getNum(/CARISMA.*?(\d{1,2})/i); let dest=document.getElementById('pdfDestino').value; if(dest==="nuevo"){ let nom=prompt("Nombre del nuevo personaje:",f.name.replace(/\.pdf$/i,'').toUpperCase().slice(0,20)||"")||"NUEVO"; let nu={name:nom.toUpperCase(),apodo:"Nuevo del PDF",clase:"Guerrero 1",raza:"Humano",hp:hp||12,ca:ca||14,bono:3,dano:"1d8+2",ataques:1,dot:0,fue:fue||14,des:des||12,con:con||13,int:iv||10,sab:sab||11,car:car||10,historia:"Creado por PDF, nuevo slot.",activo:true}; players.push(nu); currentPlayer=players.length-1; document.getElementById('pdfStatus').textContent="¡Listo! Nuevo slot creado: "+nu.name+" - HP "+nu.hp+" CA "+nu.ca+"."; } else { let idx=+dest; if(hp) players[idx].hp=hp; if(ca) players[idx].ca=ca; if(fue) players[idx].fue=fue; if(des) players[idx].des=des; if(con) players[idx].con=con; if(iv) players[idx].int=iv; if(sab) players[idx].sab=sab; if(car) players[idx].car=car; currentPlayer=idx; document.getElementById('pdfStatus').textContent="¡Listo! PDF cargado sobre "+players[idx].name; } renderPool(); showPlayer(currentPlayer); }catch(err){ document.getElementById('pdfStatus').textContent="No pude leer ese PDF."; } });
 document.getElementById('pdfEnemigoInput').addEventListener('change',async e=>{ let f=e.target.files[0]; if(!f) return; document.getElementById('pdfEnemigoStatus').textContent="Leyendo PDF de enemigo..."; try{ let r=await leerPDF(f); let hp=r.getNum(/Puntos de Golpe M[aá]ximos\s*(\d+)/i)||r.getNum(/M[aá]ximos\s*(\d+)/i)||30; let ca=r.getNum(/\b(\d+)\s*CA\b/i)||r.getNum(/CA\s*(\d+)/i)||13; let fue=r.getNum(/FUERZA.*?(\d{1,2})/i)||14; let des=r.getNum(/DESTREZA.*?(\d{1,2})/i)||12; let bono=Math.floor((des-10)/2)+3; let dano="1d8+"+Math.max(0,Math.floor((fue-10)/2)); let dest=document.getElementById('pdfEnemigoDestino').value; if(dest==="nuevo"){ let nom=prompt("Nombre del nuevo enemigo:",f.name.replace(/\.pdf$/i,'').toUpperCase().slice(0,20)||"ENEMIGO")||"ENEMIGO"; let nu={name:nom.toUpperCase(),hp:hp,ca:ca,bono:bono,dano:dano,ataques:1,cant:1,objetivo:"derrotar",etiqueta:"📄 PDF"}; enemyPool.push(nu); currentEnemyPool=enemyPool.length-1; document.getElementById('pdfEnemigoStatus').textContent="¡Listo! Enemigo nuevo: "+nu.name+" HP "+hp+" CA "+ca+". No tocó los presets."; } else { let idx=+dest; enemyPool[idx].hp=hp; enemyPool[idx].ca=ca; enemyPool[idx].bono=bono; enemyPool[idx].dano=dano; currentEnemyPool=idx; document.getElementById('pdfEnemigoStatus').textContent="¡Listo! PDF cargado sobre "+enemyPool[idx].name; } renderPool(); cargarEnemigoPool(); }catch(err){ document.getElementById('pdfEnemigoStatus').textContent="No pude leer ese PDF de enemigo."; } });
-function preset(t){ if(t==='bandidos'){ document.getElementById('nombreEnemigo').value='Bandido'; document.getElementById('cantEnemigos').value=8; document.getElementById('enemigoHP').value=18; document.getElementById('enemigoCA').value=12; document.getElementById('enemigoBono').value=4; document.getElementById('enemigoDano').value='1d6+2'; document.getElementById('enemigoAtaques').value=1; document.getElementById('objetivo').value='derrotar'; currentEnemyPool=0; renderPool(); } if(t==='jabalies'){ document.getElementById('nombreEnemigo').value='Jabalí'; document.getElementById('cantEnemigos').value=3; document.getElementById('enemigoHP').value=35; document.getElementById('enemigoCA').value=13; document.getElementById('enemigoBono').value=5; document.getElementById('enemigoDano').value='2d6+2'; document.getElementById('enemigoAtaques').value=1; document.getElementById('objetivo').value='capturar'; currentEnemyPool=1; renderPool(); } window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('frase').textContent=t==='bandidos'?'🏘️ Listo: La Vecindad - 8 Bandidos.':'🐗 Listo: La Cacería - 3 Jabalís para capturar.'; }
+function preset(t){ if(t==='bandidos'){ document.getElementById('nombreEnemigo').value='Bandido'; document.getElementById('cantEnemigos').value=3; document.getElementById('enemigoHP').value=11; document.getElementById('enemigoCA').value=12; document.getElementById('enemigoBono').value=3; document.getElementById('enemigoDano').value='1d6+1'; document.getElementById('enemigoAtaques').value=1; document.getElementById('objetivo').value='derrotar'; currentEnemyPool=0; renderPool(); } if(t==='jabalies'){ document.getElementById('nombreEnemigo').value='Jabalí'; document.getElementById('cantEnemigos').value=2; document.getElementById('enemigoHP').value=11; document.getElementById('enemigoCA').value=11; document.getElementById('enemigoBono').value=3; document.getElementById('enemigoDano').value='1d6+1'; document.getElementById('enemigoAtaques').value=1; document.getElementById('objetivo').value='capturar'; currentEnemyPool=1; renderPool(); } window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('frase').textContent=t==='bandidos'?'🏘️ Listo: La Vecindad - 3 Bandidos Nivel 1.':'🐗 Listo: La Cacería - 2 Jabalís para capturar Nivel 1.'; }
 document.getElementById('modo').addEventListener('change',e=>{ const tx={optimo:'Óptimo: ventaja siempre, veneno desde turno 1, le pegas al más débil.',normal:'Normal: usa tus números tal cual.',relajados:'Relajados: sin veneno, sin ventaja, sin prisa.',mosca:'¡Uh! Una Mosca: 1 de cada 4 turnos te distraes y pierdes tu turno, y pegas a un enemigo random.'}; document.getElementById('modoInfo').textContent=tx[e.target.value]; });
 function simular(modoForzado, silencioso){
- const modo = modoForzado || document.getElementById('modo').value; const ventBase=document.getElementById('ventaja')?document.getElementById('ventaja').value==="1":false; const cant=parseInt(document.getElementById('cantEnemigos').value)||3; const eHP=parseInt(document.getElementById('enemigoHP').value)||35; const eCA=parseInt(document.getElementById('enemigoCA').value)||13; const eBono=parseInt(document.getElementById('enemigoBono').value)||5; const eDano=document.getElementById('enemigoDano').value||"2d6+2"; const eAt=parseInt(document.getElementById('enemigoAtaques').value)||1; const obj=document.getElementById('objetivo').value; const sims=parseInt(document.getElementById('simulaciones').value)||10000; const nombre=document.getElementById('nombreEnemigo').value||"Enemigo";
+ const modo = modoForzado || document.getElementById('modo').value; const ventBase=document.getElementById('ventaja')?document.getElementById('ventaja').value==="1":false; const cant=parseInt(document.getElementById('cantEnemigos').value)||3; const eHP=parseInt(document.getElementById('enemigoHP').value)||11; const eCA=parseInt(document.getElementById('enemigoCA').value)||12; const eBono=parseInt(document.getElementById('enemigoBono').value)||3; const eDano=document.getElementById('enemigoDano').value||"1d6+1"; const eAt=parseInt(document.getElementById('enemigoAtaques').value)||1; const obj=document.getElementById('objetivo').value; const sims=parseInt(document.getElementById('simulaciones').value)||10000; const nombre=document.getElementById('nombreEnemigo').value||"Enemigo";
  let vent=ventBase; if(modo==='optimo') vent=true; if(modo==='relajados'||modo==='mosca') vent=false;
  let act=players.filter(p=>p.activo); if(!act.length){ if(silencioso) return 0; document.getElementById('frase').textContent="Palomea al menos 1 personaje en el Pool para pelear."; return; }
  let wins=0, rondasL=[], vidaL=[], derL=[], capL=[], danoL=[], caosCount=0; let porPJ=act.map(p=>({name:p.name,hp0:p.hp,sumHP:0,sumDano:0,muertes:0}));
@@ -297,8 +294,6 @@ function simular(modoForzado, silencioso){
  let htmlCaos=''; if(caosActivo){ if(pctCaos < 1){ htmlCaos='<div style="margin-top:12px;background:#eaffea;padding:10px;border-radius:8px;border:1px solid #0a7a2a"><b>🎰 Ruleta Caos:</b> Tiraste en '+sims.toLocaleString()+' peleas. El Caos salió '+caosCount+' veces ('+pctCaos+'%). Para que pase el Caos tiene que llegar a 1%. No llegó, no pasa nada.</div>'; } else { htmlCaos='<div style="margin-top:12px;background:#eaffea;padding:10px;border-radius:8px;border:1px solid #0a7a2a"><b>🎰 Ruleta Caos:</b> Tiraste en '+sims.toLocaleString()+' peleas. El Caos salió '+caosCount+' veces ('+pctCaos+'%). Llegó al 1%. Sí pasa el Caos.</div>'; } }
  document.getElementById('resultado').innerHTML='<div><b>Resultado en modo '+nomModo+':</b> Tu Pool peleó contra <b>'+cant+' '+nombre+'(s)</b> '+sims.toLocaleString()+' veces.</div><div style="margin-top:8px">Ganas <b>'+winPct+'%</b>, pierdes <b>'+losePct+'%</b>. Dura <b>'+rondasMed+' rondas</b>, te quedas con <b>'+vidaMed+' HP</b>.</div>'+tabla+htmlCap+htmlCaos;
 }
-
-/* ===== MANUAL SRD - Solo DM, no toca simular() ===== */
 let srdLista = [];
 let srdFiltrada = [];
 async function cargarSRDLista(){
@@ -378,8 +373,6 @@ function agregarSRDAlPool(){
   document.getElementById('srdInfo').textContent += ' ✅ Agregado al Pool.';
 }
 cargarSRDLista();
-
-/* ===== VISTA JUGADOR / LINK DM <-> JUGADOR - Solo 4 modos ===== */
 const MODOS_JUGADOR = [
   { valor: "optimo", etiqueta: "⚔️ Óptimo - Jugamos bien" },
   { valor: "normal", etiqueta: "😐 Normal - Como siempre" },
